@@ -53,7 +53,7 @@ export default function Vaccines() {
                     <td data-label="Mascota"><span className="cell-pet"><PetAvatar species={pet?.species} size="sm" /> {pet?.name}</span></td>
                     <td data-label="Vacuna">{v.name}</td>
                     <td data-label="Aplicada">{formatDate(v.appliedDate)}</td>
-                    <td data-label="Próxima">{formatDate(v.nextDate)} <span className="muted small">({daysLeftText(v.nextDate)})</span></td>
+                    <td data-label="Próxima"><span>{formatDate(v.nextDate)} <span className="muted small">({daysLeftText(v.nextDate)})</span></span></td>
                     <td data-label="Estado"><Badge>{v.status}</Badge></td>
                     <td>
                       {v.status !== 'Al día' && (
