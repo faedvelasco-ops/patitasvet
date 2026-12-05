@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diagrama de funcionamiento de pantallas · PatitasVet</title>
+<style>
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #fff; }
+  #canvas { position: relative; width: 1600px; height: 1210px; }
+  h1 { position: absolute; left: 40px; top: 18px; margin: 0; font-size: 26px; color: #115e59; }
+  .sub { position: absolute; left: 40px; top: 54px; font-size: 14px; color: #555; }
+  .box { position: absolute; border-radius: 12px; border: 2px solid; padding: 10px 12px; font-size: 13px; line-height: 1.35; background: #fff; box-sizing: border-box; z-index: 2; }
+  .box b.t { display: block; font-size: 16px; margin-bottom: 2px; }
+  .box .k { display: inline-block; font-size: 11px; font-weight: bold; padding: 1px 7px; border-radius: 99px; margin-bottom: 5px; }
+  .box ul { margin: 4px 0 0; padding-left: 16px; }
+  .home { border-color: #0f766e; background: #f0fdfa; }
+  .home .k { background: #0f766e; color: #fff; }
+  .list { border-color: #2563eb; }
+  .list .k { background: #dbeafe; color: #1d4ed8; }
+  .form { border-color: #d97706; background: #fffbeb; }
+  .form .k { background: #fde68a; color: #92400e; }
+  .detail { border-color: #7c3aed; }
+  .detail .k { background: #ede9fe; color: #6d28d9; }
+  .ok { border-color: #16a34a; background: #f0fdf4; }
+  .ok .k { background: #bbf7d0; color: #166534; }
+  .data { border-color: #475569; background: #f8fafc; border-style: dashed; }
+  .data .k { background: #e2e8f0; color: #334155; }
+  .nav { border-color: #94a3b8; background: #f1f5f9; }
+  svg { position: absolute; left: 0; top: 0; z-index: 1; }
+  .lbl { font-size: 12px; fill: #111; font-weight: bold; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+  .legend { position: absolute; left: 1250px; top: 970px; width: 330px; font-size: 13px; z-index: 2; }
+  .legend div { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+  .sw { width: 18px; height: 14px; border-radius: 4px; border: 2px solid; }
+</style>
+</head>
+<body>
+<div id="canvas">
+  <h1>PatitasVet · Diagrama de funcionamiento de pantallas</h1>
+  <div class="sub">Flujo de navegación, acciones del usuario y entradas/salidas de información. Changarritos Estudio.</div>
+
+  <div id="inicio" class="box home" style="left:560px; top:90px; width:480px; height:150px">
+    <span class="k">PANTALLA PRINCIPAL</span><b class="t">Inicio (Dashboard)</b>
+    Salida: total de mascotas, citas de hoy, vacunas por atender, servicios.
+    <ul><li>Agenda de hoy y próximos días</li><li>Alertas de vacunación (vencidas y por vencer)</li><li>Accesos rápidos: Agendar cita · Registrar mascota</li></ul>
+  </div>
+
+  <div id="mascotas" class="box list" style="left:150px; top:330px; width:300px; height:120px">
+    <span class="k">LISTADO</span><b class="t">Mascotas</b>
+    Acciones: buscar por nombre, dueño o raza; filtrar por especie; abrir una mascota.
+  </div>
+  <div id="citas" class="box list" style="left:640px; top:330px; width:300px; height:120px">
+    <span class="k">LISTADO</span><b class="t">Citas</b>
+    Pestañas Próximas / Historial / Todas. Acciones: marcar cita como Completada o Cancelada.
+  </div>
+  <div id="vacunas" class="box list" style="left:1020px; top:330px; width:260px; height:120px">
+    <span class="k">LISTADO</span><b class="t">Vacunas</b>
+    Resumen por estado y filtro: Vencida, Por vencer (≤ 30 días), Al día.
+  </div>
+  <div id="servicios" class="box list" style="left:1320px; top:330px; width:250px; height:120px">
+    <span class="k">CATÁLOGO</span><b class="t">Servicios</b>
+    6 servicios con precio y duración, equipo y horario.
+  </div>
+
+  <div id="registrar" class="box form" style="left:20px; top:560px; width:240px; height:170px">
+    <span class="k">FORMULARIO</span><b class="t">Registrar / editar mascota</b>
+    Entrada: nombre, especie, raza, sexo, nacimiento, peso, dueño, teléfono, notas.
+    <ul><li>Valida campos obligatorios, peso y teléfono</li></ul>
+  </div>
+  <div id="detalle" class="box detail" style="left:340px; top:560px; width:260px; height:170px">
+    <span class="k">DETALLE</span><b class="t">Detalle de mascota</b>
+    Salida: datos, edad, cartilla de vacunas e historial de citas.
+    <ul><li>Acciones: editar, eliminar, agendar cita, registrar vacuna</li></ul>
+  </div>
+  <div id="agendar" class="box form" style="left:690px; top:560px; width:290px; height:170px">
+    <span class="k">FORMULARIO</span><b class="t">Agendar cita</b>
+    Entrada: mascota, servicio, veterinario, fecha, horario y motivo.
+    <ul><li>Solo muestra horarios libres; bloquea horas pasadas y ocupadas</li></ul>
+  </div>
+
+  <div id="vacuna" class="box form" style="left:340px; top:790px; width:260px; height:120px">
+    <span class="k">FORMULARIO</span><b class="t">Registrar vacuna</b>
+    Entrada: vacuna, fecha de aplicación y próxima dosis (debe ser posterior).
+  </div>
+  <div id="confirmacion" class="box ok" style="left:690px; top:790px; width:290px; height:120px">
+    <span class="k">RESULTADO</span><b class="t">Cita agendada</b>
+    Salida: resumen de la cita. Acciones: agendar otra o ver mis citas.
+  </div>
+
+  <div id="datos" class="box data" style="left:20px; top:980px; width:1180px; height:120px">
+    <span class="k">DATOS</span><b class="t">Almacenamiento local del navegador (localStorage) · VetContext</b>
+    Colecciones: <b>mascotas</b>, <b>citas</b> y <b>vacunas</b>. Los formularios guardan aquí y todas las pantallas leen de aquí, por lo que la información se conserva al recargar.
+    Arranca con datos de ejemplo; en Servicios se pueden restaurar.
+  </div>
+
+  <div class="box nav" style="left:1240px; top:790px; width:330px; height:150px">
+    <b class="t">Navegación global</b>
+    En todas las pantallas: barra lateral (laptop) o barra inferior (celular) con Inicio, Mascotas, Citas, Vacunas y Servicios, y pie de página con equipo, materia, profesor y calendario.
+  </div>
+
+  <div class="legend">
+    <b>Simbología</b>
+    <div><span class="sw" style="border-color:#0f766e;background:#f0fdfa"></span> Pantalla principal</div>
+    <div><span class="sw" style="border-color:#2563eb"></span> Listado / catálogo</div>
+    <div><span class="sw" style="border-color:#7c3aed"></span> Detalle</div>
+    <div><span class="sw" style="border-color:#d97706;background:#fffbeb"></span> Formulario (entrada de datos)</div>
+    <div><span class="sw" style="border-color:#16a34a;background:#f0fdf4"></span> Resultado</div>
+    <div><svg width="40" height="10" style="position:static"><line x1="0" y1="5" x2="40" y2="5" stroke="#334155" stroke-width="2.5"/></svg> Navegación (acción del usuario)</div>
+    <div><svg width="40" height="10" style="position:static"><line x1="0" y1="5" x2="40" y2="5" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/></svg> Guarda / lee datos</div>
+  </div>
+</div>
+
+<script>
+  // Flechas: [origen, destino, etiqueta, curvatura, estilo, lado origen, lado destino]
+  const EDGES = [
+    ['inicio', 'mascotas', 'Mascotas', 0, 'nav', 'b', 't'],
+    ['inicio', 'citas', 'Citas', 0, 'nav', 'b', 't'],
+    ['inicio', 'vacunas', 'Vacunas', 0, 'nav', 'b', 't'],
+    ['inicio', 'servicios', 'Servicios', 0, 'nav', 'b', 't'],
+    ['mascotas', 'registrar', '+ Registrar', 0, 'nav', 'b', 't'],
+    ['mascotas', 'detalle', 'Abrir mascota', 0, 'nav', 'b', 't'],
+    ['registrar', 'detalle', 'Guardar', -30, 'nav', 'r', 'l'],
+    ['detalle', 'registrar', 'Editar', -30, 'nav', 'l', 'r'],
+    ['detalle', 'agendar', 'Agendar cita', 0, 'nav', 'r', 'l'],
+    ['detalle', 'vacuna', 'Registrar vacuna', 0, 'nav', 'b', 't'],
+    ['citas', 'agendar', '+ Nueva cita', 0, 'nav', 'b', 't'],
+    ['vacunas', 'agendar', 'Agendar vacuna', 0, 'nav', 'b', 'r'],
+    ['servicios', 'agendar', 'Agendar servicio', 60, 'nav', 'b', 'r'],
+    ['agendar', 'confirmacion', 'Confirmar', 0, 'nav', 'b', 't'],
+    ['confirmacion', 'citas', 'Ver mis citas', -140, 'nav', 'r', 'r'],
+    ['registrar', 'datos', 'guarda', 0, 'data', 'b', 't'],
+    ['vacuna', 'datos', 'guarda', 0, 'data', 'b', 't'],
+    ['confirmacion', 'datos', 'guarda', 0, 'data', 'b', 't'],
+  ]
+
+  const c = document.getElementById('canvas')
+  const W = c.offsetWidth, H = c.offsetHeight
+  const NS = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(NS, 'svg')
+  svg.setAttribute('width', W); svg.setAttribute('height', H)
+  svg.innerHTML = `<defs>
+    <marker id="a-nav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>`
+  c.appendChild(svg)
+
+  function anchor(el, side, shift = 0) {
+    const x = el.offsetLeft, y = el.offsetTop, w = el.offsetWidth, h = el.offsetHeight
+    if (side === 't') return [x + w / 2 + shift, y]
+    if (side === 'b') return [x + w / 2 + shift, y + h]
+    if (side === 'l') return [x, y + h / 2 + shift]
+    return [x + w, y + h / 2 + shift]
+  }
+
+  // Para varias flechas que salen del mismo lado, se reparten a lo ancho.
+  const counts = {}
+  EDGES.forEach(([s, , , , , ss]) => { counts[s + ss] = (counts[s + ss] || 0) + 1 })
+  const used = {}
+
+  EDGES.forEach(([s, t, label, curve, style, ss, ts]) => {
+    const a = document.getElementById(s), b = document.getElementById(t)
+    const key = s + ss
+    used[key] = (used[key] || 0) + 1
+    const n = counts[key], i = used[key]
+    const span = (ss === 't' || ss === 'b') ? a.offsetWidth * 0.7 : a.offsetHeight * 0.5
+    const shift = n > 1 ? -span / 2 + (span * (i - 1)) / (n - 1) : 0
+    const [x1, y1] = anchor(a, ss, shift)
+    let [x2, y2] = anchor(b, ts, (s === 'registrar' || s === 'detalle') && ss !== 'b' ? (s === 'registrar' ? -25 : 25) : 0)
+    let y1b = y1
+    if (s === 'registrar' && ss === 'r') y1b = y1 - 25
+    if (s === 'detalle' && ss === 'l') y1b = y1 + 25
+    if (style === 'data') x2 = x1
+    let d, mx, my
+    if (style === 'nav' && ss === 'r' && ts === 'r') {
+      // Ruta ortogonal por el pasillo entre "Agendar cita" y "Vacunas".
+      const lane = 1000
+      d = `M${x1},${y1b} L${lane},${y1b} L${lane},${y2} L${x2},${y2}`
+      mx = lane; my = 505
+    } else if (curve) {
+      mx = (x1 + x2) / 2 + curve; my = (y1b + y2) / 2
+      d = `M${x1},${y1b} Q${mx},${my} ${x2},${y2}`
+    } else {
+      d = `M${x1},${y1b} L${x2},${y2}`
+      mx = (x1 + x2) / 2; my = (y1b + y2) / 2
+    }
+    if (s === 'registrar' || (s === 'detalle' && t === 'registrar')) { d = `M${x1},${y1b} L${x2},${y2}`; mx = (x1 + x2) / 2; my = y1b - 6 }
+    const p = document.createElementNS(NS, 'path')
+    p.setAttribute('d', d)
+    p.setAttribute('fill', 'none')
+    p.setAttribute('stroke', style === 'nav' ? '#334155' : '#64748b')
+    p.setAttribute('stroke-width', style === 'nav' ? 2.5 : 2)
+    if (style === 'data') p.setAttribute('stroke-dasharray', '7 5')
+    p.setAttribute('marker-end', `url(#a-${style})`)
+    svg.appendChild(p)
+    const tx = document.createElementNS(NS, 'text')
+    tx.setAttribute('x', mx); tx.setAttribute('y', my + 4)
+    tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('class', 'lbl')
+    tx.textContent = label
+    svg.appendChild(tx)
+  })
+</script>
+</body>
+</html>
